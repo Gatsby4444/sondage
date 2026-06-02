@@ -1,0 +1,14 @@
+# Vercel
+.vercel
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+
+# Logs / dépendances éventuelles
+node_modules/
+*.log

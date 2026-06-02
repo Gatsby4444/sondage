@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Social Reset — propulsé par NeoVibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="grain">
+  <main class="page-center">
+    <div class="hero fade-in">
+      <div class="logo">NeoVibe</div>
+      <h1 class="hero-title">The Social Reset</h1>
+      <p class="hero-sub">2 minutes pour nous dire ce qui cloche vraiment avec les réseaux sociaux</p>
+
+      <div id="entry-card" class="card">
+        <label class="field-label" for="pseudo">Choisis un pseudo</label>
+        <input type="text" id="pseudo" class="text-input" maxlength="20"
+               placeholder="ex. nightowl42" autocomplete="off"
+               aria-describedby="pseudo-help">
+        <p id="pseudo-help" class="field-help">3 à 20 caractères, lettres et chiffres uniquement. Pas d'email, pas de vrai nom.</p>
+        <p id="pseudo-error" class="field-error" role="alert" hidden></p>
+        <button id="start-btn" class="btn btn-primary btn-block">Commencer le sondage</button>
+        <p class="discreet">Tes réponses sont anonymes et nous aident à construire quelque chose de mieux.</p>
+      </div>
+
+      <div id="blocked-card" class="card" hidden>
+        <div class="blocked-icon">✓</div>
+        <h2 class="blocked-title">Tu as déjà participé, merci !</h2>
+        <p class="discreet">Ta contribution compte déjà pour construire le réseau que tu mérites.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
+  <script>
+    (async function () {
+      const entry = document.getElementById("entry-card");
+      const blockedCard = document.getElementById("blocked-card");
+      let blocked = false;
+      try { blocked = await dbHasParticipated(); } catch (e) { blocked = false; }
+      if (blocked) {
+        entry.hidden = true;
+        blockedCard.hidden = false;
+        return;
+      }
+      const input = document.getElementById("pseudo");
+      const err = document.getElementById("pseudo-error");
+      const btn = document.getElementById("start-btn");
+
+      function start() {
+        const pseudo = input.value.trim();
+        if (!isValidPseudo(pseudo)) {
+          err.textContent = "Pseudo invalide : 3 à 20 caractères alphanumériques.";
+          err.hidden = false;
+          input.focus();
+          return;
+        }
+        err.hidden = true;
+        markSessionStarted(); // pose le cookie 7 jours dès le début
+        setSession({ pseudo: pseudo, startedAt: new Date().toISOString() });
+        window.location.href = "survey.html";
+      }
+
+      btn.addEventListener("click", start);
+      input.addEventListener("keydown", e => { if (e.key === "Enter") start(); });
+      input.addEventListener("input", () => { err.hidden = true; });
+    })();
+  </script>
+</body>
+</html>

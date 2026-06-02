@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sondage — The Social Reset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="grain">
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <header class="survey-header">
+    <div class="logo logo-sm">NeoVibe</div>
+    <div class="step-counter" id="step-counter"></div>
+  </header>
+
+  <main class="survey-main">
+    <div id="survey-stage" class="stage"></div>
+  </main>
+
+  <footer class="survey-footer">
+    <button id="prev-btn" class="btn btn-ghost" hidden>← Retour</button>
+    <button id="next-btn" class="btn btn-primary">Suivant →</button>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="survey.js"></script>
+</body>
+</html>
